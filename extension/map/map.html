@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tab map</title>
+<link rel="icon" href="../icons/32.png">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="map.css">
+<link rel="stylesheet" href="../looks/quiet.css">
+<link rel="stylesheet" href="../looks/paper.css">
+<link rel="stylesheet" href="../looks/sky.css">
+<link rel="stylesheet" href="../looks/metro.css">
+<script type="module" src="map.js"></script>
+</head>
+<body>
+<main id="canvas" aria-label="Tab map">
+  <svg id="edges" aria-hidden="true"></svg>
+  <div id="world"></div>
+  <svg id="ends" aria-hidden="true"></svg>
+  <div id="stacks"></div>
+  <div id="empty" hidden><h1>No tabs here yet</h1><p>Open a few links in new tabs, then come back. Each one appears beside the tab it came from.</p></div>
+</main>
+<nav id="spaces" aria-label="Windows"></nav>
+<nav id="strip" aria-label="Tabs"><h2 id="strip-title"></h2><div id="strip-list"></div></nav>
+<form id="search" role="search"><span id="search-icon"></span><input id="search-input" aria-label="Find a tab" placeholder="Find a tab" autocomplete="off" spellcheck="false"><output id="search-count"></output></form>
+<div id="actions"></div>
+<div id="zoom"></div>
+<canvas id="map" hidden role="img" aria-label="Overview of all tabs. Click to move there."></canvas>
+<div id="ask" role="region" aria-label="What Warren keeps" hidden></div>
+<div id="toast" role="status" hidden></div>
+<dialog id="settings" aria-labelledby="settings-title"></dialog>
+<dialog id="space-dialog" aria-labelledby="space-title"></dialog>
+</body>
+</html>

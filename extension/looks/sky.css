@@ -1,0 +1,9 @@
+[data-look=sky]{--bg:#18205a;--fg:#fff;--mut:#cfe0ff;--line:rgba(207,224,255,.45);--card:#27306b;--panel:#27306b;--ring:#ffe09a;--hover:rgba(207,224,255,.14);--on-c:#141b45;--pop:#1f2866;--pop-fg:#fff;--pop-ring:#ffe09a;--radius:14px;--font:'Jost',system-ui,sans-serif;--size:16px;
+  --backdrop:url(/looks/sky.svg) calc(var(--cx)*.35) calc(var(--cy)*.35)/1400px 900px,radial-gradient(ellipse at 50% 45%,#26307a 0%,#18205a 50%,#10163f 100%)}
+[data-look=sky] .frame{box-shadow:0 0 0 calc(1px/var(--z)) var(--c),0 0 calc(36px/var(--z)) color-mix(in srgb,var(--c) 35%,transparent)}
+[data-look=sky] .selected .frame{box-shadow:0 0 0 calc(2px/var(--z)) var(--ring),0 0 calc(64px/var(--z)) rgba(255,224,154,.42)}
+[data-look=sky] .selected .title{color:var(--ring)}
+[data-look=sky] .space[aria-current]{color:var(--ring);font-weight:500}
+[data-look=sky] #search{border-radius:24px}
+[data-look=sky] .dot,[data-look=sky] .dot .letter{border-radius:50%}
+[data-look=sky] #strip-list button:nth-child(3n+1){translate:4px}[data-look=sky] #strip-list button:nth-child(3n+2){translate:-3px}

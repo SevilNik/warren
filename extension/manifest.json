@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Warren: tab map",
+  "short_name": "Warren",
+  "version": "0.1.0",
+  "description": "See your tabs as a map, each connected to the tab it was opened from.",
+  "minimum_chrome_version": "120",
+  "permissions": ["tabs", "webNavigation", "storage", "unlimitedStorage", "sessions", "favicon"],
+  "optional_host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_title": "Open your tab map", "default_icon": { "16": "icons/16.png", "32": "icons/32.png" } },
+  "commands": { "_execute_action": { "suggested_key": { "default": "Alt+Shift+M" } } },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "content_security_policy": { "extension_pages": "default-src 'self'; img-src 'self' data:; connect-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'" }
+}
