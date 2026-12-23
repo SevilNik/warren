@@ -22,3 +22,4 @@
 [data-look=metro] #zoom{top:28px;bottom:auto;right:24px;font-weight:700;color:var(--fg);background:var(--panel)}
 [data-look=metro] #spaces{left:312px;translate:none;top:78px;background:var(--panel)}
 [data-look=metro] #map{bottom:24px;right:24px}[data-look=metro] #ask{top:84px}[data-look=metro] #toast{bottom:28px}
+[data-look=metro] #picked{bottom:28px}

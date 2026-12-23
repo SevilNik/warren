@@ -71,9 +71,40 @@ export function removeTab(state, tabId, windowClosing) {
   const { closing } = state.settings;
   const also = closing === 'branch' ? descendantsOf(space, node.id).map((n) => n.tabId).filter((t) => t != null) : [];
   state.closed.unshift({ spaceId: space.id, index: space.nodes.indexOf(node), node: { ...node, tabId: null }, kids: childrenOf(space, node.id).map((n) => n.id) });
-  state.closed.length = Math.min(state.closed.length, 30);
+  state.closed.length = Math.min(state.closed.length, 100);
   removeNode(space, node.id, closing);
   return also;
+}
+
+/** Remembers tabs that are about to be closed together, so they can return together. */
+export function rememberBatch(state, ids, now = Date.now()) {
+  const at = nodeById(state, ids[0]); if (!at) return;
+  const tabs = ids.map((id) => find(at.space, id)).filter(Boolean).map((n) => ({ id: n.id, url: n.url }));
+  state.batch = { windowId: at.space.windowId, tabs, links: at.space.nodes.map((n) => [n.id, n.parent]), at: now };
+}
+/** Starts bringing the group back. Returns what is still missing, or null if there is no group. */
+export function startReturn(state, now = Date.now()) {
+  const { batch } = state; if (!batch) return null;
+  delete state.batch; state.plan = { links: batch.links, until: now + 20000 };
+  return { windowId: batch.windowId, urls: batch.tabs.filter((t) => !nodeById(state, t.id) && !isBlank(t.url)).map((t) => t.url) };
+}
+/** Did this tab return through the browser's own "reopen closed tab"? closedUrls is what the browser can still reopen. */
+export function returnedFromBatch(state, node, closedUrls, now = Date.now()) {
+  const { batch } = state; if (!batch || !node || now - batch.at > 30 * 60000 || !batch.tabs.some((t) => t.id === node.id)) return false;
+  // If every copy can still be reopened, this one is just the same address opened again.
+  const gone = batch.tabs.filter((t) => t.url === node.url && (t.id === node.id || !nodeById(state, t.id))).length;
+  return closedUrls.filter((u) => u === node.url).length < gone;
+}
+
+/** Undo: as closed tabs return, in any order, give every tab the parent it had before. */
+export function followPlan(state, now = Date.now()) {
+  if (!state.plan) return;
+  const { links, until } = state.plan; let waiting = false;
+  for (const [id, parentId] of links) {
+    const at = nodeById(state, id); if (!at) { waiting = true; continue; }
+    if (parentId === null || find(at.space, parentId)) at.node.parent = parentId; else waiting = true;
+  }
+  if (!waiting || now > until) delete state.plan;
 }
 
 export function moveTab(state, tab) {
@@ -89,6 +120,7 @@ export function replaceTab(state, newTabId, oldTabId) { const at = nodeForTab(st
 
 /** After a browser restart, tab numbers change. Forget them so tabs are matched by address. */
 export function forgetTabIds(state) {
+  delete state.batch; delete state.plan;
   for (const s of state.spaces) { if (s.windowId != null) s.closedAt = Date.now(); s.windowId = null; for (const n of s.nodes) n.tabId = null; }
 }
 

@@ -27,6 +27,10 @@ Click the Warren icon, or press Alt+Shift+M (Option+Shift+M on a Mac), to open t
 | See everything | Press 0 |
 | Tidy up | Press A, or click Arrange |
 | Find a tab | Press /, type, then Enter |
+| Move many cards | Hold Shift and drag a box around them, then drag any one of them. Cards stay where you put them until you click Arrange |
+| Close many tabs | Hold Shift and drag a box around them, then click Close or press Delete |
+| Bring closed tabs back | Click Undo, or press Cmd + Z (Ctrl + Z) on the map. Your browser’s own Cmd + Shift + T (Ctrl + Shift + T) also brings back the whole group, for 30 minutes |
+| Select one more, or one less | Shift + click a card |
 | Fold a branch | Point at a card and click the fold button (zoom in to see it) |
 | Rename a window or change its look | Click its name at the top |
 

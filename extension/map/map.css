@@ -1,6 +1,6 @@
 /* Shared structure. Looks set the variables and move the controls around. */
 *{box-sizing:border-box}
-:root{--radius:10px;--font:'Instrument Sans',system-ui,sans-serif;--size:14px;--edge:1.5px}
+:root{--pick:#1f6fe0;--radius:10px;--font:'Instrument Sans',system-ui,sans-serif;--size:14px;--edge:1.5px}
 html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--fg);font:400 var(--size)/1.4 var(--font);-webkit-font-smoothing:antialiased}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
@@ -76,6 +76,14 @@ button{cursor:pointer;border:0;background:none;padding:0}
 .row{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
 #toast{left:50%;translate:-50%;bottom:86px;max-width:min(460px,90vw);padding:8px 8px 8px 16px;display:flex;align-items:center;gap:12px;min-height:44px;z-index:4}
 #toast span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-right:8px}
+#picked{position:fixed;z-index:4;left:50%;translate:-50%;bottom:86px;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 18px;white-space:nowrap;background:var(--pop);color:var(--pop-fg);border-radius:14px;box-shadow:0 0 0 1px var(--line),0 12px 40px rgba(0,0,0,.22)}
+#picked span{margin-right:10px}#picked button{height:36px;padding:0 14px;border-radius:9px;font-weight:600}#picked button:hover{background:color-mix(in srgb,var(--pop-fg) 9%,transparent)}
+#picked .danger,#picked .danger:hover{background:#c22f22;color:#fff}#picked .danger:hover{background:#a5261b}
+#box{position:fixed;z-index:1;pointer-events:none;border:1.5px solid var(--pick);background:color-mix(in srgb,var(--pick) 13%,transparent);border-radius:3px}
+.boxing,.boxing *{cursor:crosshair!important}
+#world .picked .frame{box-shadow:0 0 0 calc(4px/var(--z)) var(--pick);outline:0}
+#world .picked .shield{background:color-mix(in srgb,var(--pick) 20%,transparent)}
+#stacks .picked{border-color:var(--pick);background:color-mix(in srgb,var(--pick) 22%,var(--panel))}
 #toast button{font-weight:600;padding:6px 12px;border-radius:8px;background:color-mix(in srgb,currentColor 12%,transparent)}
 
 dialog{border:0;border-radius:16px;padding:0 24px 24px;width:min(680px,92vw);max-height:88vh;background:var(--pop);color:var(--pop-fg);box-shadow:0 24px 80px rgba(0,0,0,.35);--ring:var(--pop-ring);--hover:color-mix(in srgb,var(--pop-fg) 9%,transparent)}

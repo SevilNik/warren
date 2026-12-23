@@ -33,6 +33,7 @@ export function createSettings(app) {
         h('h3', {}, 'Tabs'),
         h('label', { class: 'line' }, h('span', {}, h('b', {}, 'When you close a tab'), h('small', {}, 'What happens to the tabs opened from it. This applies in the browser too, not only on the map.')), closing),
         h('label', { class: 'line' }, h('span', {}, h('b', {}, 'Show previews'), h('small', {}, 'Small pictures of tabs you have looked at. They stay on this computer, and turning this off deletes them.')), shots),
+        h('p', { class: 'hint' }, 'To move or close many tabs at once, hold Shift on the map and drag a box around them. Cmd + Shift + T (Ctrl + Shift + T) brings them all back.'),
         h('h3', {}, 'Privacy'), h('p', { class: 'hint first' }, 'Warren saves the titles and addresses of your open tabs, and which tab opened which, to draw the map. Everything stays on this computer. Nothing is sent anywhere, and private windows are ignored.'));
       dlg.showModal();
     },

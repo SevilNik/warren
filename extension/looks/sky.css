@@ -7,3 +7,4 @@
 [data-look=sky] #search{border-radius:24px}
 [data-look=sky] .dot,[data-look=sky] .dot .letter{border-radius:50%}
 [data-look=sky] #strip-list button:nth-child(3n+1){translate:4px}[data-look=sky] #strip-list button:nth-child(3n+2){translate:-3px}
+[data-look=sky]{--pick:#7db4ff}

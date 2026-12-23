@@ -1,2 +1,3 @@
 [data-look=quiet]{--bg:#ebedef;--fg:#1b1e22;--mut:#555b63;--line:#979ea7;--card:#fff;--panel:#f8f9fa;--ring:#1b1e22;--hover:rgba(0,0,0,.06);--on-c:#fff;--pop:#fff;--pop-fg:#1b1e22;--pop-ring:#1b1e22}
 [data-look=quiet][data-mode=dark]{--bg:#25282d;--fg:#f2f4f6;--mut:#b2b8c0;--line:#737a84;--card:#32363c;--panel:#32363c;--ring:#f2f4f6;--hover:rgba(255,255,255,.08);--on-c:#1d2024;--pop:#32363c;--pop-fg:#f2f4f6;--pop-ring:#f2f4f6}
+[data-look=quiet][data-mode=dark]{--pick:#6fa8ff}

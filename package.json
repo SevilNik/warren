@@ -1,13 +1,13 @@
 {
   "name": "warren",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "private": true,
   "description": "See your browser tabs as a map, each connected to the tab it was opened from.",
   "license": "MIT",
   "type": "module",
   "scripts": {
     "test": "node --test test/*.test.js",
-    "test:browser": "node test/browser.mjs",
+    "test:browser": "node test/browser.mjs && node test/many.mjs",
     "zip": "rm -f warren-extension.zip && cd extension && zip -qrX ../warren-extension.zip . -x '.*'"
   },
   "devDependencies": {

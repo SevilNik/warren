@@ -22,7 +22,8 @@ WHAT YOU CAN DO
 • Tidy everything into a neat tree with one click
 • Fold a branch into a small stack when you don't need it
 • Search your tabs by name
-• Drag cards wherever you like
+• Drag cards, one or many, wherever you like. They stay there until you tidy up
+• Hold Shift and drag a box to move or close many tabs at once
 • Close a tab and keep its branch connected, or undo
 • Pick from four looks: Quiet and minimal, Paper map, Night sky and Metro map
 • Give each window its own map, name and look

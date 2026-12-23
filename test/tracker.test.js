@@ -84,3 +84,21 @@ test('arranging 80 tabs never overlaps, folded branches travel along', () => {
   for (const [id, p] of arrange(sp)) Object.assign(sp.nodes.find((q) => q.id === id), p);
   assert.equal(d.y - b.y, off); assert.ok(placeChild(sp, n(st, 1)));
 });
+test('undo rebuilds the same tree, whatever order the tabs return in', () => {
+  const orders = [[1, 2, 4, 5], [5, 4, 2, 1], [2, 5, 1, 4], [4, 1, 2], [1, 2, 3, 4, 5]];
+  for (const shut of orders) for (const back of orders.filter((o) => o.length === shut.length)) {
+    const st = family(); const links = st.spaces[0].nodes.map((x) => [x.id, x.parent]); const url = Object.fromEntries([1, 2, 3, 4, 5].map((i) => [i, n(st, i).url]));
+    shut.forEach((i) => T.removeTab(st, i, false)); st.plan = { links, until: Date.now() + 9999 };
+    back.forEach((i) => { T.addTab(st, { id: 60 + i, windowId: 1, url: url[i], title: 'x' }); T.followPlan(st); });
+    assert.deepEqual(new Map(st.spaces[0].nodes.map((x) => [x.id, x.parent])), new Map(links), `${shut} / ${back}`); assert.equal(st.plan, undefined);
+  }
+});
+test('an undo that can never finish is dropped', () => { const st = family(); st.plan = { links: [['gone', null]], until: 5 }; T.followPlan(st, 6); assert.equal(st.plan, undefined); });
+test('only a real "reopen closed tab" brings the group back, not the same address opened again', () => {
+  const setup = () => { const st = family(); const ids = [2, 4, 5].map((i) => n(st, i).id); T.rememberBatch(st, ids, 1000); [2, 4, 5].forEach((i) => T.removeTab(st, i, false)); return st; };
+  const all = ['b', 'd', 'e'].map((u) => `https://${u}.example/`);
+  let st = setup(); let back = T.addTab(st, tab(50, 'e'));
+  assert.equal(T.returnedFromBatch(st, back, all, 2000), false); assert.equal(T.returnedFromBatch(st, back, all.slice(0, 2), 2000), true); assert.equal(T.returnedFromBatch(st, back, all.slice(0, 2), 1000 + 31 * 60000), false);
+  assert.deepEqual(T.startReturn(st).urls, all.slice(0, 2)); assert.equal(T.startReturn(st), null);
+  st = setup(); back = T.addTab(st, tab(51, 'other')); assert.equal(T.returnedFromBatch(st, back, [], 2000), false);
+});
